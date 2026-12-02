@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bernie Fruit — ¡Juégame ya!</title>
+<meta name="description" content="¡Juégame ya y disfruta la batalla de frutas! Descarga Bernie Fruit GRATIS en iPhone y Android.">
+
+<!-- Open Graph (WhatsApp, Facebook, Instagram): la vista previa ES la tarjeta-foto -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bernie Fruit">
+<meta property="og:title" content="Bernie Fruit — ¡Juégame ya!">
+<meta property="og:description" content="¡Juégame ya y disfruta la batalla de frutas! Bernie Fruit es GRATIS — miles de niveles llenos de sorpresas. Toca un botón y descárgalo ya.">
+<meta property="og:url" content="https://tropicalfruitsgame.com/tarjeta">
+<meta property="og:image" content="https://tropicalfruitsgame.com/tarjeta/assets/tarjeta-bernie-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tarjeta de Bernie Fruit: Bernie con su manzana y su mango, ¡Juégame ya! y los botones de App Store y Google Play">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bernie Fruit — ¡Juégame ya!">
+<meta name="twitter:description" content="¡Juégame ya y disfruta la batalla de frutas! Bernie Fruit es GRATIS — descárgalo en iPhone y Android.">
+<meta name="twitter:image" content="https://tropicalfruitsgame.com/tarjeta/assets/tarjeta-bernie-1200x630.png">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #14401a;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  /* ===== LA TARJETA: una sola, como una foto ===== */
+  .tarjeta {
+    width: min(94vw, 430px);
+    background: linear-gradient(180deg, #7ec850 0%, #4da832 34%, #2e7d32 68%, #1b5e20 100%);
+    border-radius: 28px;
+    box-shadow: 0 18px 44px rgba(0,0,0,.55);
+    padding: 20px 20px 16px;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+  }
+  .logo {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 3px 8px rgba(0,0,0,.35));
+  }
+  .foto {
+    background: #fff;
+    border-radius: 22px;
+    margin-top: 14px;
+    padding: 8px 8px 2px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.3);
+  }
+  .foto img {
+    width: min(58vw, 250px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 11vw, 3.1rem);
+    font-weight: 900;
+    letter-spacing: .5px;
+    color: #ffeb3b;
+    text-shadow: 0 3px 0 #e65100, 0 6px 14px rgba(0,0,0,.45);
+    margin-top: 12px;
+    line-height: 1.05;
+  }
+  .apoyo {
+    font-size: clamp(1.02rem, 4.7vw, 1.28rem);
+    font-weight: 700;
+    margin-top: 7px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.5);
+  }
+  .gratis {
+    margin-top: 5px;
+    font-size: clamp(.92rem, 4.1vw, 1.05rem);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #c8f7c5;
+    text-shadow: 0 2px 5px rgba(0,0,0,.5);
+  }
+  .botones {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .botones a { display: block; border-radius: 12px; }
+  .botones a:active { transform: scale(.97); }
+  .botones img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.4);
+  }
+  .compartir {
+    margin-top: 15px;
+    width: 100%;
+    padding: 14px 10px;
+    border: none;
+    border-radius: 999px;
+    background: #ff9800;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.12rem;
+    font-weight: 900;
+    letter-spacing: .4px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+  .compartir:active { transform: scale(.97); }
+  .compartir svg { width: 21px; height: 21px; flex: 0 0 auto; }
+  .aviso {
+    margin-top: 9px;
+    min-height: 1.25em;
+    font-size: .93rem;
+    font-weight: 700;
+    color: #ffeb3b;
+    text-shadow: 0 1px 4px rgba(0,0,0,.6);
+  }
+  .pie {
+    margin-top: 4px;
+    font-size: .76rem;
+    color: rgba(255,255,255,.78);
+  }
+</style>
+</head>
+<body>
+
+  <main class="tarjeta">
+    <img class="logo" src="assets/logo-bernie-fruit.png" alt="Bernie Fruit" width="1320" height="224">
+
+    <div class="foto">
+      <img src="assets/bernie-nuevo.png" alt="Bernie, el mapache de Bernie Fruit, con una manzana roja y un mango" width="1041" height="1385">
+    </div>
+
+    <h1>¡Juégame ya!</h1>
+    <p class="apoyo">¡Juégame ya y disfruta la batalla de frutas!</p>
+    <p class="gratis">Bernie Fruit · Gratis</p>
+
+    <nav class="botones" aria-label="Descargar Bernie Fruit">
+      <a href="https://apps.apple.com/app/bernie-fruit/id6838889451" aria-label="Descargar en el App Store">
+        <img src="assets/badge-app-store.png" alt="Descargar en el App Store" width="320" height="100">
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.veroluxy.tropicalfruits" aria-label="Descargar en Google Play">
+        <img src="assets/badge-google-play.png" alt="Disponible en Google Play" width="320" height="100">
+      </a>
+    </nav>
+
+    <button class="compartir" id="btnCompartir" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
+      ¡Compártelo ya!
+    </button>
+    <p class="aviso" id="aviso" role="status"></p>
+
+    <p class="pie">Bernie Fruit © 2026 Veroluxy LLC</p>
+  </main>
+
+<script>
+  (function () {
+    var urlPagina = "https://tropicalfruitsgame.com/tarjeta";
+    var texto = "¡Juégame ya y disfruta la batalla de frutas! 🦝🍎 Bernie Fruit es GRATIS — descárgalo aquí:";
+    var btn = document.getElementById("btnCompartir");
+    var aviso = document.getElementById("aviso");
+    btn.addEventListener("click", function () {
+      if (navigator.share) {
+        navigator.share({ title: "Bernie Fruit — ¡Juégame ya!", text: texto, url: urlPagina })
+          .catch(function () { /* el usuario cerró el menú de compartir */ });
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto + " " + urlPagina).then(function () {
+          aviso.textContent = "¡Enlace copiado! Pégalo donde quieras compartirlo.";
+        }, function () {
+          aviso.textContent = "Copia este enlace: " + urlPagina;
+        });
+      } else {
+        aviso.textContent = "Copia este enlace: " + urlPagina;
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
