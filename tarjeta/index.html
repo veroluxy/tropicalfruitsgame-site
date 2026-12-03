@@ -23,6 +23,27 @@
 <meta name="twitter:description" content="¡Juégame ya y disfruta la batalla de frutas! Bernie Fruit es GRATIS — descárgalo en iPhone y Android.">
 <meta name="twitter:image" content="https://tropicalfruitsgame.com/tarjeta/assets/tarjeta-bernie-1200x630.png">
 
+<!-- Idioma del video: sale en el idioma del teléfono/navegador de quien
+     abre la tarjeta (es, en, fr, hi, zh, pt, no, sv, ja); si no hay
+     versión en ese idioma, va el inglés por defecto. -->
+<script>
+  window.__bfLang = (function () {
+    var ok = { es: 1, en: 1, fr: 1, hi: 1, zh: 1, pt: 1, no: 1, sv: 1, ja: 1 };
+    var nav = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    for (var i = 0; i < nav.length; i++) {
+      var c = String(nav[i] || "").toLowerCase().split("-")[0];
+      if (c === "nb" || c === "nn") c = "no";
+      if (ok[c]) return c;
+    }
+    return "en";
+  })();
+  window.__bfVideo = "assets/bernie-dia2-v6" + (window.__bfLang === "es" ? "" : "-" + window.__bfLang) + ".mp4";
+  window.__bfPoster = "assets/bernie-dia2-v6-poster" + (window.__bfLang === "es" ? "" : "-" + window.__bfLang) + ".jpg";
+  // Arranque inmediato: el video elegido se precarga con prioridad sobre todo lo demás
+  document.write('<link rel="preload" as="video" href="' + window.__bfVideo + '" type="video/mp4">');
+  document.write('<link rel="preload" as="image" href="' + window.__bfPoster + '">');
+</script>
+
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
@@ -51,6 +72,18 @@
     height: auto;
     display: block;
     filter: drop-shadow(0 3px 8px rgba(0,0,0,.35));
+  }
+  .video-tarjeta {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    background: #2e7d32;
+    cursor: pointer;
+    z-index: 10;
   }
   .foto {
     background: #fff;
@@ -144,11 +177,21 @@
 </head>
 <body>
 
+  <video class="video-tarjeta" id="videoTarjeta" src="assets/bernie-dia2-v6.mp4" poster="assets/bernie-dia2-v6-poster.jpg" autoplay muted playsinline preload="auto" fetchpriority="high" aria-label="Video de Bernie Fruit: la jugada del día"></video>
+  <script>
+    // El video y su póster (la imagen de Bernie de apertura) entran en el
+    // idioma elegido arriba, antes de que arranque la reproducción.
+    (function () {
+      var v = document.getElementById("videoTarjeta");
+      if (v && window.__bfVideo) { v.src = window.__bfVideo; v.poster = window.__bfPoster; }
+    })();
+  </script>
+
   <main class="tarjeta">
-    <img class="logo" src="assets/logo-bernie-fruit.png" alt="Bernie Fruit" width="1320" height="224">
+    <img class="logo" src="assets/logo-bernie-fruit.png" alt="Bernie Fruit" width="1320" height="224" loading="lazy" decoding="async">
 
     <div class="foto">
-      <img src="assets/bernie-nuevo.png" alt="Bernie, el mapache de Bernie Fruit, con una manzana roja y un mango" width="1041" height="1385">
+      <img src="assets/bernie-nuevo.png" alt="Bernie, el mapache de Bernie Fruit, con una manzana roja y un mango" width="1041" height="1385" loading="lazy" decoding="async">
     </div>
 
     <h1>¡Juégame ya!</h1>
@@ -157,10 +200,10 @@
 
     <nav class="botones" aria-label="Descargar Bernie Fruit">
       <a href="https://apps.apple.com/app/bernie-fruit/id6838889451" aria-label="Descargar en el App Store">
-        <img src="assets/badge-app-store.png" alt="Descargar en el App Store" width="310" height="104">
+        <img src="assets/badge-app-store.png" alt="Descargar en el App Store" width="310" height="104" loading="lazy" decoding="async">
       </a>
       <a href="https://play.google.com/store/apps/details?id=com.veroluxy.tropicalfruits" aria-label="Descargar en Google Play">
-        <img src="assets/badge-google-play.png" alt="Disponible en Google Play" width="310" height="120">
+        <img src="assets/badge-google-play.png" alt="Disponible en Google Play" width="310" height="120" loading="lazy" decoding="async">
       </a>
     </nav>
 
@@ -193,6 +236,35 @@
         aviso.textContent = "Copia este enlace: " + urlPagina;
       }
     });
+  })();
+</script>
+
+<script>
+  (function () {
+    var v = document.getElementById("videoTarjeta");
+    if (!v) return;
+    // Arranque inmediato y automático: en cuanto la página abre, el video
+    // corre solo, sin esperar ningún toque. Si el navegador exige arrancar
+    // sin sonido, arranca en silencio y el primer toque activa el audio.
+    v.muted = true;
+    var arranque = v.play();
+    if (arranque && arranque.catch) { arranque.catch(function () { /* el primer toque lo arranca */ }); }
+    // Un toque: si va en silencio por el autoplay, el toque lo pone con sonido;
+    // si está pausado, lo reproduce; si corre con sonido, lo pausa.
+    v.addEventListener("click", function () {
+      if (v.muted) { v.muted = false; if (v.paused) v.play(); }
+      else if (v.paused) { v.play(); }
+      else { v.pause(); }
+    });
+    // Al terminar el video, la vista queda en la tarjeta de siempre.
+    v.addEventListener("ended", function () {
+      v.style.display = "none";
+    });
+    // Si el navegador frena el autoplay, el primer toque en la página lo arranca.
+    document.addEventListener("touchstart", function unaVez() {
+      if (v.style.display !== "none" && v.paused) { v.muted = false; v.play(); }
+      document.removeEventListener("touchstart", unaVez);
+    }, { passive: true });
   })();
 </script>
 
