@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bernie Fruit — ¡Juégame ya!</title>
+<meta property="og:title" content="Bernie Fruit">
+<meta property="og:description" content="¡Juégame ya y disfruta la batalla de frutas!">
+<meta property="og:image" content="assets/bernie-nuevo.png">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { min-height:100%; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(180deg, #7ec850 0%, #4caf50 45%, #2e7d32 100%);
+    display:flex; flex-direction:column; align-items:center;
+    padding: 18px 16px 30px;
+    color:#fff;
+  }
+  .card-bernie {
+    background:#fff; border-radius:26px; width:100%; max-width:430px;
+    padding:14px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .card-bernie img { width:100%; height:auto; display:block; border-radius:18px; }
+  h1 {
+    margin-top:20px; text-align:center; font-size:clamp(38px, 11vw, 56px);
+    font-weight:900; color:#ffd83d; letter-spacing:.5px;
+    text-shadow: 0 3px 0 #e2543e, 0 6px 14px rgba(0,0,0,.35);
+  }
+  .sub {
+    margin-top:10px; text-align:center; font-size:clamp(18px, 5.4vw, 24px);
+    font-weight:700; line-height:1.35; text-shadow:0 2px 6px rgba(0,0,0,.35);
+    max-width:430px;
+  }
+  .free {
+    margin-top:12px; text-align:center; font-size:15px; font-weight:700;
+    letter-spacing:3px; color:#dff3d8;
+  }
+  .badges { margin-top:18px; width:100%; max-width:400px; display:flex; flex-direction:column; gap:12px; }
+  .badges a { display:block; }
+  .badges img { width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+  <div class="card-bernie">
+    <img src="assets/bernie-nuevo.png" alt="Bernie Fruit">
+  </div>
+  <h1 id="t-title">Play me now!</h1>
+  <p class="sub" id="t-sub">Play me now and enjoy the fruit battle!</p>
+  <p class="free" id="t-free">BERNIE FRUIT · FREE</p>
+  <div class="badges">
+    <a href="https://apps.apple.com/app/bernie-fruit/id6838889451" aria-label="App Store">
+      <img src="assets/badge-app-store.png" alt="Download on the App Store">
+    </a>
+    <a href="https://play.google.com/store/apps/details?id=com.veroluxy.tropicalfruits" aria-label="Google Play">
+      <img src="assets/badge-google-play.png" alt="Get it on Google Play">
+    </a>
+  </div>
+<script>
+  var T = {
+    en: ["Play me now!", "Play me now and enjoy the fruit battle!", "BERNIE FRUIT · FREE"],
+    es: ["¡Juégame ya!", "¡Juégame ya y disfruta la batalla de frutas!", "BERNIE FRUIT · GRATIS"],
+    fr: ["Joue-moi maintenant !", "Joue-moi maintenant et profite de la bataille de fruits !", "BERNIE FRUIT · GRATUIT"],
+    hi: ["मुझे अभी खेलो!", "मुझे अभी खेलो और फलों की लड़ाई का मज़ा लो!", "BERNIE FRUIT · मुफ़्त"],
+    zh: ["快来玩我吧！", "快来玩我吧，享受水果大作战！", "BERNIE FRUIT · 免费"],
+    pt: ["Jogue-me já!", "Jogue-me já e aproveite a batalha de frutas!", "BERNIE FRUIT · GRÁTIS"],
+    no: ["Spill meg nå!", "Spill meg nå og nyt frukt­kampen!", "BERNIE FRUIT · GRATIS"],
+    sv: ["Spela mig nu!", "Spela mig nu och njut av fruktstriden!", "BERNIE FRUIT · GRATIS"],
+    ja: ["今すぐ遊んで！", "今すぐ遊んでフルーツバトルを楽しもう！", "BERNIE FRUIT · 無料"]
+  };
+  var lang = (navigator.language || "en").toLowerCase().split("-")[0];
+  var t = T[lang] || T.en;
+  document.getElementById("t-title").textContent = t[0];
+  document.getElementById("t-sub").textContent = t[1];
+  document.getElementById("t-free").textContent = t[2];
+  document.documentElement.lang = (T[lang] ? lang : "en");
+</script>
+</body>
+</html>
